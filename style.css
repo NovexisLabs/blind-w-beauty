@@ -1,17 +1,19 @@
 /* =====================================
    BLIND W BEAUTY — GLOBAL DESIGN
+   Modern Beauty Business Theme
 ===================================== */
 
 :root {
-  --black: #171614;
-  --dark: #22201d;
-  --dark-soft: #2c2925;
-  --beige: #d8c3a5;
-  --ivory: #f5f0e8;
-  --taupe: #a8957d;
-  --white: #ffffff;
-  --muted: #c4bbae;
-  --border: rgba(216, 195, 165, 0.25);
+  --cream: #F4EBDD;
+  --beige: #E8D9C5;
+  --white: #FFFFFF;
+  --black: #29251F;
+  --dark: #3A342D;
+  --gold: #C49A6C;
+  --taupe: #A8957D;
+  --muted: #777067;
+  --border: #E7DED2;
+  --shadow: 0 5px 20px rgba(41, 37, 31, 0.07);
 }
 
 * {
@@ -26,8 +28,8 @@ html {
 
 body {
   font-family: 'Poppins', sans-serif;
-  background: var(--black);
-  color: var(--ivory);
+  background: var(--cream);
+  color: var(--black);
   line-height: 1.7;
 }
 
@@ -43,22 +45,22 @@ a {
 
 h1, h2, h3 {
   font-family: 'Playfair Display', serif;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 h1 {
-  color: var(--beige);
+  color: var(--black);
   font-size: clamp(2.2rem, 5vw, 3.5rem);
 }
 
 h2 {
-  color: var(--beige);
+  color: var(--black);
   font-size: clamp(1.7rem, 4vw, 2.4rem);
   margin-bottom: 15px;
 }
 
 h3 {
-  color: var(--beige);
+  color: var(--black);
   font-size: 1.35rem;
   margin-bottom: 10px;
 }
@@ -74,7 +76,7 @@ p {
 header {
   padding: 55px 20px;
   text-align: center;
-  background: linear-gradient(145deg, #171614, #302a23);
+  background: var(--white);
   border-bottom: 1px solid var(--border);
 }
 
@@ -82,6 +84,7 @@ header p {
   margin-top: 8px;
   font-size: 1rem;
   letter-spacing: 1px;
+  color: var(--muted);
 }
 
 .avatar,
@@ -92,7 +95,7 @@ header p {
   border-radius: 50%;
   margin: 0 auto 18px;
   border: 3px solid var(--beige);
-  box-shadow: 0 0 25px rgba(216, 195, 165, 0.15);
+  box-shadow: 0 4px 15px rgba(41, 37, 31, 0.1);
 }
 
 /* =====================================
@@ -104,17 +107,18 @@ button {
   font-size: 0.9rem;
   font-weight: 600;
   padding: 12px 25px;
-  border: 1px solid var(--beige);
-  border-radius: 4px;
-  background: var(--beige);
-  color: var(--black);
+  border: 1px solid var(--black);
+  border-radius: 5px;
+  background: var(--black);
+  color: var(--white);
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 button:hover:not(:disabled) {
-  background: transparent;
-  color: var(--beige);
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--white);
   transform: translateY(-2px);
 }
 
@@ -131,12 +135,13 @@ button:disabled {
 #portfolio,
 #contact {
   max-width: 1100px;
-  margin: 65px auto;
+  margin: 55px auto;
   padding: 45px 30px;
-  background: var(--dark);
+  background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   text-align: center;
+  box-shadow: var(--shadow);
 }
 
 #about p {
@@ -156,16 +161,17 @@ button:disabled {
 }
 
 .project-card {
-  background: var(--dark-soft);
+  background: var(--cream);
   padding: 30px 25px;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .project-card:hover {
   transform: translateY(-6px);
-  border-color: var(--beige);
+  box-shadow: 0 10px 25px rgba(41, 37, 31, 0.12);
 }
 
 .project-card .service-img {
@@ -175,10 +181,6 @@ button:disabled {
 
 .project-card p {
   margin-bottom: 15px;
-}
-
-.review-btn {
-  margin-top: 12px;
 }
 
 /* =====================================
@@ -196,10 +198,10 @@ button:disabled {
   width: 100%;
   padding: 15px;
   margin: 12px 0;
-  background: var(--black);
+  background: var(--cream);
   border: 1px solid var(--border);
-  border-radius: 4px;
-  color: var(--ivory);
+  border-radius: 5px;
+  color: var(--black);
   font-family: 'Poppins', sans-serif;
   font-size: 0.95rem;
 }
@@ -207,7 +209,8 @@ button:disabled {
 #contact input:focus,
 #contact textarea:focus {
   outline: none;
-  border-color: var(--beige);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(196, 154, 108, 0.12);
 }
 
 #contact input::placeholder,
@@ -221,7 +224,7 @@ button:disabled {
 }
 
 #status {
-  color: var(--beige);
+  color: var(--black);
 }
 
 /* =====================================
@@ -229,13 +232,14 @@ button:disabled {
 ===================================== */
 
 #socials-modal {
-  background: var(--dark) !important;
-  color: var(--ivory);
+  background: var(--white) !important;
+  color: var(--black);
   border: 1px solid var(--beige);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
 }
 
 #socials-modal h3 {
-  color: var(--beige);
+  color: var(--black);
 }
 
 #socials-modal p {
@@ -243,7 +247,7 @@ button:disabled {
 }
 
 #socials-modal a {
-  color: var(--beige) !important;
+  color: var(--gold) !important;
 }
 
 #socials-modal button {
@@ -255,9 +259,10 @@ button:disabled {
 ===================================== */
 
 #popup {
-  background: var(--dark) !important;
-  border: 1px solid var(--beige);
-  color: var(--ivory) !important;
+  background: var(--white) !important;
+  border: 1px solid var(--gold);
+  color: var(--black) !important;
+  box-shadow: var(--shadow);
 }
 
 /* =====================================
@@ -265,12 +270,15 @@ button:disabled {
 ===================================== */
 
 footer {
-  margin-top: 70px;
+  margin-top: 65px;
   padding: 30px 20px;
-  background: #100f0d;
-  border-top: 1px solid var(--border);
+  background: var(--black);
   text-align: center;
   font-size: 0.85rem;
+}
+
+footer p {
+  color: var(--cream);
 }
 
 /* =====================================
@@ -297,15 +305,17 @@ footer {
   display: inline-block;
   margin-top: 15px;
   padding: 10px 20px;
-  color: var(--beige);
+  color: var(--black);
+  background: var(--white);
   border: 1px solid var(--beige);
-  border-radius: 4px;
-  transition: 0.3s ease;
+  border-radius: 5px;
+  transition: all 0.3s ease;
 }
 
 .back-link:hover {
-  background: var(--beige);
-  color: var(--black);
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
 }
 
 /* =====================================
@@ -320,23 +330,24 @@ footer {
 
 .gallery-card {
   padding: 15px;
-  background: var(--dark);
+  background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   text-align: center;
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .gallery-card:hover {
   transform: translateY(-5px);
-  border-color: var(--beige);
+  box-shadow: 0 10px 25px rgba(41, 37, 31, 0.12);
 }
 
 .gallery-card img {
   width: 100%;
   height: 260px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 5px;
 }
 
 .gallery-card h3 {
@@ -357,7 +368,7 @@ footer {
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 4px;
+  border-radius: 5px;
   overflow: hidden;
 }
 
@@ -384,7 +395,7 @@ footer {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(0, 0, 0, 0.95);
+  background: rgba(25, 22, 18, 0.94);
   justify-content: center;
   align-items: center;
   flex-direction: column;
@@ -395,12 +406,12 @@ footer {
   max-width: 90%;
   max-height: 75vh;
   object-fit: contain;
-  border: 1px solid var(--border);
+  border: 2px solid var(--beige);
   border-radius: 5px;
 }
 
 .lightbox p {
-  color: var(--beige);
+  color: var(--cream);
   margin-top: 15px;
 }
 
@@ -410,7 +421,7 @@ footer {
   right: 25px;
   background: transparent;
   border: none;
-  color: var(--beige);
+  color: var(--white);
   font-size: 1.8rem;
 }
 
