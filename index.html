@@ -1,222 +1,352 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="description" content="Blind w Beauty - Nails & Hair offering premium self-care experiences." />
-  <meta name="keywords" content="Blind w Beauty, nails, hair, hairstyling" />
-  <meta name="author" content="Blind w Beauty" />
-  <meta property="og:title" content="Blind w Beauty" />
-  <meta property="og:description" content="Luxury Nails & Hair. Book your appointment today!" />
-  <meta property="og:image" content="https://via.placeholder.com/600x400.png?text=Blind+w+Beauty" />
-  <meta property="og:url" content="https://yourdomain.com/" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Blind w Beauty" />
-  <meta name="twitter:description" content="Your destination for Nails, Hair & Beauty." />
-  <meta name="twitter:image" content="https://via.placeholder.com/600x400.png?text=Blind+W+Beauty" />
-  <title>Blind w Beauty</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Blind w Beauty | Hair & Nail Services</title>
+
+  <meta name="description" content="Discover Blind w Beauty for beautiful hair and nail services. Explore our work and request your appointment.">
+  <meta name="theme-color" content="#F4EBDD">
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
 
-  <header>
-    <img src="images/blind-with-beauty.jpeg" alt="Blind With Beauty" class="service-img" />
-    <h1>Blind w Beauty</h1>
-    <p>Luxury Nails & Hair 💅💇‍♀️</p>
-    <button id="socials-btn">Socials</button>
+  <!-- NAVIGATION -->
+  <header class="site-header">
+
+    <a href="index.html" class="brand">
+      <img src="images/blind-with-beauty.jpeg" alt="Blind w Beauty logo">
+      <span>Blind w Beauty</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#portfolio">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav-booking">Book Appointment</a>
+
   </header>
 
-  <section id="about" class="hidden">
-    <h2>About Us</h2>
-    <p>
-      Welcome to <strong>Blind w Beauty</strong> — where elegance meets creativity. 
-      We specialize in high-end nail art and custom hair styling, designed to help you look and feel your absolute best.
-    </p>
-  </section>
 
-  <section id="portfolio" class="hidden">
-    <h2>Our Services</h2>
-    <div class="projects">
-      <div class="project-card">
-        <img src="images/book-for-nails.jpeg" alt="Book for Nails" class="service-img" />
-        <h3>Manicures & Nail Art</h3>
-        <p>From classic elegance to bold creative designs — every detail crafted to perfection.</p>
-        <button onclick="window.location.href='review-nail.html'" class="review-btn">Review Work</button>
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+      <div class="hero-content">
+
+        <p class="eyebrow">BEAUTY • CONFIDENCE • STYLE</p>
+
+        <h1>Beauty is in the details.</h1>
+
+        <p class="hero-description">
+          Your beauty, your style, your moment.
+          Discover hair and nail services designed to help you look
+          and feel your best.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="#contact" class="primary-btn">
+            Book an Appointment
+          </a>
+
+          <a href="#portfolio" class="secondary-btn">
+            Explore Our Services
+          </a>
+
+        </div>
+
       </div>
 
-      <div class="project-card">
-        <img src="images/blind-with-beauty.jpeg" alt="Blind With Beauty" class="service-img" />
-        <h3>Hair Styling & Coloring</h3>
-        <p>Transform your look with expert cuts, vibrant colors, and nourishing treatments.</p>
-        <button onclick="window.location.href='review-hair.html'" class="review-btn">Review Work</button>
+      <div class="hero-image">
+        <img src="images/book-for-nails.jpeg" alt="Blind w Beauty nail work">
       </div>
 
- <!--     <div class="project-card">
-      <div class="project-card">
-        <i class="fa-solid fa-face-smile-beam"></i>
-        <h3>Beauty Packages</h3>
-        <p>Book a full glam session — nails, hair, and beauty treatments all in one place.</p>
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="content-section">
+
+      <div class="section-heading">
+        <p class="eyebrow">GET TO KNOW US</p>
+        <h2>Welcome to Blind w Beauty</h2>
       </div>
+
+      <p class="about-description">
+        At Blind w Beauty, beauty is more than appearance.
+        It's about confidence, creativity, and expressing your
+        personal style. Whether you're refreshing your hair or
+        completing your look with beautiful nails, we're here
+        to help you feel confident and beautiful.
+      </p>
+
+    </section>
+
+
+    <!-- SERVICES SECTION -->
+    <section id="portfolio" class="content-section">
+
+      <div class="section-heading">
+        <p class="eyebrow">WHAT WE OFFER</p>
+        <h2>Our Beauty Services</h2>
+        <p>Explore our work and discover the services we offer.</p>
+      </div>
+
+      <div class="service-grid">
+
+        <!-- NAIL SERVICES -->
+        <article class="service-card">
+
+          <img
+            src="images/book-for-nails.jpeg"
+            alt="Nail services by Blind w Beauty"
+            class="service-image"
+          >
+
+          <div class="service-content">
+
+            <p class="service-label">BEAUTY & DETAIL</p>
+
+            <h3>Nail Services</h3>
+
+            <p>
+              From elegant finishes to creative nail designs,
+              explore our nail work and find inspiration for
+              your next appointment.
+            </p>
+
+            <a href="review-nail.html" class="service-link">
+              View Nail Gallery
+              <i class="fas fa-arrow-right"></i>
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- HAIR SERVICES -->
+        <article class="service-card">
+
+          <img
+            src="images/blind-with-beauty.jpeg"
+            alt="Hair services by Blind w Beauty"
+            class="service-image"
+          >
+
+          <div class="service-content">
+
+            <p class="service-label">STYLE & CONFIDENCE</p>
+
+            <h3>Hair Services</h3>
+
+            <p>
+              Discover beautiful hairstyles and creative looks
+              through our hair gallery.
+            </p>
+
+            <a href="review-hair.html" class="service-link">
+              View Hair Gallery
+              <i class="fas fa-arrow-right"></i>
+            </a>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- BOOKING SECTION -->
+    <section id="contact" class="content-section booking-section">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">LET'S GET YOU BOOKED</p>
+
+        <h2>Ready for Your Beauty Appointment?</h2>
+
+        <p>
+          Send us an appointment request and we'll get back to you.
+        </p>
+
+      </div>
+
+      <form
+        id="contact-form"
+        action="https://formspree.io/f/xeorybbv"
+        method="POST"
+      >
+
+        <label for="name">Your Name</label>
+
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your name"
+          autocomplete="name"
+          required
+        >
+
+        <label for="phone">Phone Number</label>
+
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="Enter your phone number"
+          autocomplete="tel"
+          required
+        >
+
+        <label for="message">Appointment Details</label>
+
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Tell us which service you're interested in and your preferred appointment date."
+          required
+        ></textarea>
+
+        <button type="submit" class="primary-btn">
+          Send Appointment Request
+        </button>
+
+        <p id="status" role="status" aria-live="polite"></p>
+
+      </form>
+
+    </section>
+
+
+    <!-- SOCIAL CONNECTIONS -->
+    <section class="social-section">
+
+      <p class="eyebrow">STAY CONNECTED</p>
+
+      <h2>Follow Our Work</h2>
+
+      <p>
+        Connect with the people behind Blind w Beauty
+        and keep up with our latest work.
+      </p>
+
+      <button type="button" id="socials-btn" class="secondary-btn">
+        Meet Us on Instagram
+        <i class="fab fa-instagram"></i>
+      </button>
+
+    </section>
+
+  </main>
+
+
+  <!-- SOCIALS MODAL -->
+  <div id="socials-modal" class="socials-modal" aria-hidden="true">
+
+    <div class="socials-content">
+
+      <button
+        type="button"
+        class="modal-close"
+        aria-label="Close social links"
+        onclick="closeSocials()"
+      >
+        &times;
+      </button>
+
+      <p class="eyebrow">THE PEOPLE BEHIND THE BEAUTY</p>
+
+      <h3>Connect With Us</h3>
+
+      <div class="social-profile">
+
+        <span>Website Creator</span>
+
+        <a
+          href="https://www.instagram.com/phantom_940?igsh=MTZtZWF6cG50aHQwZQ%3D%3D&utm_source=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fab fa-instagram"></i>
+          Instagram
+        </a>
+
+      </div>
+
+      <div class="social-profile">
+
+        <span>Hairstylist</span>
+
+        <a
+          href="https://www.instagram.com/b3autified._by.bejou?igsh=cmF3OGJ0aTJhczFx"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fab fa-instagram"></i>
+          Instagram
+        </a>
+
+      </div>
+
+      <div class="social-profile">
+
+        <span>Nails Tech</span>
+
+        <a
+          href="https://www.instagram.com/allabout_redz?igsh=MXFhZ2lwaGNxY3g1bw=="
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fab fa-instagram"></i>
+          Instagram
+        </a>
+
+      </div>
+
     </div>
-  </section>  -->
-  </section> 
 
-  <!-- CONTACT / APPOINTMENT -->
-  <section id="contact" class="hidden">
-    <h2>Book an Appointment</h2>
-    <form id="contact-form" action="https://formspree.io/f/xeorybbv" method="POST">
-      <input type="text" name="name" placeholder="Your Name" required />
-      <input type="text" name="phone" placeholder="Phone Number" required />
-      <textarea name="message" placeholder="Your Message" required></textarea>
-      <button type="submit">Book Now</button>
-    </form>
-    <p id="status" style="text-align:center;font-weight:bold;margin-top:10px;"></p>
-  </section>
-
-  <!-- Popup message -->
-  <div id="popup" style="
-    display:none;
-    position:fixed;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    background:#222;
-    color:#fff;
-    padding:20px 30px;
-    border-radius:10px;
-    z-index:9999;
-    opacity:0;
-    transition:opacity 0.3s ease;
-  ">
-    <span id="popup-text"></span>
   </div>
 
-  <!-- Socials Modal -->
-<div id="socials-modal" style="
-  display:none;
-  position:fixed;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  background:linear-gradient(135deg,#2b0040,#4a0072);
-  color:#fff;
-  padding:30px 40px;
-  border-radius:15px;
-  text-align:center;
-  z-index:10000;
-  box-shadow:0 4px 15px rgba(0,0,0,0.4);
-  width:80%;
-  max-width:350px;
-  font-family:'Poppins',sans-serif;
-">
-  <h3 style="margin:0;font-size:22px;font-weight:600;">Follow Us 💖</h3>
-  <p style="margin:10px 0 20px;font-size:14px;color:#ddd;">
-    Stay connected and see our latest work!
-  </p>
-  <!-- Website Creator Link -->
-  <div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:15px;">
-    <span style="font-weight:600;font-size:16px;">Website Creator</span>
-    <a href="https://www.instagram.com/phantom_940?igsh=MTZtZWF6cG50aHQwZQ%3D%3D&utm_source=qr"
-       target="_blank"
-       aria-label="Instagram"
-       style="font-size:26px;color:#E1306C;transition:transform 0.3s ease;">
-      <i class="fab fa-instagram"></i>
-    </a>
-  </div>
-  <!-- Hairstylist Link -->
-  <div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:15px;">
-    <span style="font-weight:600;font-size:16px;">Hairstylist</span>
-    <a href="https://www.instagram.com/b3autified._by.bejou?igsh=cmF3OGJ0aTJhczFx"
-       target="_blank"
-       aria-label="Instagram"
-       style="font-size:26px;color:#E1306C;transition:transform 0.3s ease;">
-      <i class="fab fa-instagram"></i>
-    </a>
-  </div>
 
-  <!-- Nails Tech Link -->
-  <div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:15px;">
-    <span style="font-weight:600;font-size:16px;">Nails Tech</span>
-    <a href="https://www.instagram.com/allabout_redz?igsh=MXFhZ2lwaGNxY3g1bw=="
-       target="_blank"
-       aria-label="Instagram"
-       style="font-size:26px;color:#E1306C;transition:transform 0.3s ease;">
-      <i class="fab fa-instagram"></i>
-    </a>
-  </div>
+  <!-- FOOTER -->
+  <footer class="site-footer">
 
-  <button onclick="closeSocials()" style="
-    background:#E1306C;
-    color:#fff;
-    border:none;
-    padding:10px 20px;
-    border-radius:8px;
-    font-weight:600;
-    cursor:pointer;
-    transition:background 0.3s ease;
-  " onmouseover="this.style.background='#ff4d88'"
-     onmouseout="this.style.background='#E1306C'">
-    Close
-  </button>
-</div>
+    <h3>Blind w Beauty</h3>
 
-  <footer>
-    <p>©️ 2025 Blind w Beauty. All rights reserved.</p>
+    <p>Beauty • Confidence • Style</p>
+
+    <p class="copyright">
+      &copy; <span id="current-year">2026</span> Blind w Beauty.
+      All rights reserved.
+    </p>
+
   </footer>
 
+
+  <script src="script.js"></script>
+
   <script>
-    // === Handle Form Submission ===
-    const form = document.getElementById("contact-form");
-    const popup = document.getElementById("popup");
-    const popupText = document.getElementById("popup-text");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      const formData = new FormData(form);
-      try {
-        const response = await fetch(form.action, {
-          method: "POST",
-          body: formData,
-          headers: { Accept: "application/json" },
-        });
-
-        if (response.ok) {
-          form.reset();
-          showPopup("✅ Message sent successfully!");
-        } else {
-          showPopup("❌ Message failed to send. Try again.");
-        }
-      } catch (error) {
-        showPopup("⚠️ Network error. Please try later.");
-      }
-    });
-
-    function showPopup(message) {
-      popupText.textContent = message;
-      popup.style.display = "block";
-      setTimeout(() => (popup.style.opacity = "1"), 10);
-      setTimeout(() => {
-        popup.style.opacity = "0";
-        setTimeout(() => (popup.style.display = "none"), 300);
-      }, 3000);
-    }
-
-    // === Socials Modal ===
-    const socialsBtn = document.getElementById("socials-btn");
-    const socialsModal = document.getElementById("socials-modal");
-
-    socialsBtn.addEventListener("click", () => {
-      socialsModal.style.display = "block";
-    });
-
-    function closeSocials() {
-      socialsModal.style.display = "none";
-    }
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
   </script>
 
 </body>
