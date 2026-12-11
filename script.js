@@ -53,14 +53,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       try {
         // SAVE APPOINTMENT TO GOOGLE SHEETS
-        const sheetsRequest = fetch(GOOGLE_SCRIPT_URL, {
+        await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           body: new URLSearchParams(appointment)
         });
 
-        // SEND EMAIL NOTIFICATION THROUGH FORMSPREE
+        /*
+        // TEMPORARILY DISABLED: FORMSPREE EMAIL NOTIFICATION
+
         formData.set("preferredDate", appointment.preferredDate);
+
         const emailRequest = fetch(form.action, {
           method: "POST",
           body: formData,
@@ -68,37 +71,12 @@ document.addEventListener("DOMContentLoaded", () => {
             Accept: "application/json"
           }
         });
+        */
 
-        const [sheetsResult, emailResult] = await Promise.allSettled([
-          sheetsRequest,
-          emailRequest
-        ]);
+        status.textContent =
+          "Your appointment request has been sent. We'll be in touch.";
 
-        const sheetsSent = sheetsResult.status === "fulfilled";
-        const emailSent =
-          emailResult.status === "fulfilled" &&
-          emailResult.value.ok;
-
-        if (sheetsSent && emailSent) {
-          status.textContent =
-            "✓ Appointment request submitted successfully! We'll be in touch.";
-
-          form.reset();
-
-        } else if (sheetsSent) {
-          status.textContent =
-            "Your appointment request was submitted, but the email notification may have failed.";
-
-          form.reset();
-
-        } else if (emailSent) {
-          status.textContent =
-            "Your email notification was sent, but saving to the appointment spreadsheet may have failed.";
-
-        } else {
-          status.textContent =
-            "Something went wrong. Please try again.";
-        }
+        form.reset();
 
       } catch (error) {
         console.error("Appointment submission error:", error);
