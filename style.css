@@ -1,6 +1,5 @@
 /* =====================================
    BLIND W BEAUTY — GLOBAL DESIGN
-   Modern Beauty Business Theme
 ===================================== */
 
 :root {
@@ -24,6 +23,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
@@ -43,25 +43,31 @@ a {
   text-decoration: none;
 }
 
-h1, h2, h3 {
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+h1,
+h2,
+h3 {
   font-family: 'Playfair Display', serif;
   line-height: 1.3;
 }
 
 h1 {
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
   color: var(--black);
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
 }
 
 h2 {
-  color: var(--black);
-  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
   margin-bottom: 15px;
 }
 
 h3 {
-  color: var(--black);
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   margin-bottom: 10px;
 }
 
@@ -69,34 +75,75 @@ p {
   color: var(--muted);
 }
 
+
 /* =====================================
-   HEADER
+   NAVIGATION
 ===================================== */
 
-header {
-  padding: 55px 20px;
-  text-align: center;
+.site-header {
+  width: 100%;
+  min-height: 85px;
+  padding: 15px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
   background: var(--white);
   border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
-header p {
-  margin-top: 8px;
-  font-size: 1rem;
-  letter-spacing: 1px;
-  color: var(--muted);
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-.avatar,
-.service-img {
-  width: 120px;
-  height: 120px;
+.brand img {
+  width: 48px;
+  height: 48px;
   object-fit: cover;
   border-radius: 50%;
-  margin: 0 auto 18px;
-  border: 3px solid var(--beige);
-  box-shadow: 0 4px 15px rgba(41, 37, 31, 0.1);
+  border: 2px solid var(--beige);
 }
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.main-nav a {
+  color: var(--dark);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+  color: var(--gold);
+}
+
+.nav-booking {
+  padding: 10px 18px;
+  background: var(--black);
+  color: var(--white);
+  border-radius: 5px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-booking:hover {
+  background: var(--gold);
+}
+
 
 /* =====================================
    BUTTONS
@@ -127,69 +174,230 @@ button:disabled {
   cursor: not-allowed;
 }
 
+.primary-btn,
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 23px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.primary-btn {
+  background: var(--black);
+  color: var(--white);
+  border: 1px solid var(--black);
+}
+
+.primary-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: transparent;
+  color: var(--black);
+  border: 1px solid var(--taupe);
+}
+
+.secondary-btn:hover {
+  background: var(--beige);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+
 /* =====================================
-   SECTIONS
+   HERO SECTION
 ===================================== */
 
-#about,
-#portfolio,
-#contact {
-  max-width: 1100px;
-  margin: 55px auto;
-  padding: 45px 30px;
+.hero {
+  max-width: 1300px;
+  min-height: 570px;
+  margin: 35px auto;
+  padding: 65px 7%;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
   background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  text-align: center;
+  border-radius: 10px;
   box-shadow: var(--shadow);
 }
 
-#about p {
-  max-width: 750px;
-  margin: 0 auto;
+.hero-content {
+  max-width: 570px;
 }
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.hero-content h1 {
+  margin-bottom: 22px;
+}
+
+.hero-description {
+  max-width: 490px;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.hero-image {
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--beige);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* =====================================
+   GENERAL CONTENT SECTIONS
+===================================== */
+
+.content-section {
+  max-width: 1100px;
+  margin: 65px auto;
+  padding: 65px 45px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 35px;
+}
+
+.section-heading > p:last-child {
+  margin-top: 8px;
+}
+
+#about {
+  text-align: center;
+}
+
+.about-description {
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 2;
+}
+
 
 /* =====================================
    SERVICES
 ===================================== */
 
-.projects {
+.service-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 25px;
-  margin-top: 30px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 35px;
 }
 
-.project-card {
+.service-card {
+  overflow: hidden;
   background: var(--cream);
-  padding: 30px 25px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: var(--shadow);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.project-card:hover {
+.service-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 10px 25px rgba(41, 37, 31, 0.12);
+  box-shadow: 0 12px 28px rgba(41, 37, 31, 0.12);
 }
 
-.project-card .service-img {
-  width: 150px;
-  height: 150px;
+.service-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
 }
 
-.project-card p {
-  margin-bottom: 15px;
+.service-content {
+  padding: 25px;
 }
+
+.service-label {
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.service-content h3 {
+  margin-bottom: 10px;
+}
+
+.service-content > p:not(.service-label) {
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--black);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.service-link:hover {
+  color: var(--gold);
+}
+
 
 /* =====================================
    BOOKING FORM
 ===================================== */
 
+.booking-section {
+  text-align: center;
+}
+
 #contact-form {
-  max-width: 600px;
-  margin: 25px auto 0;
+  max-width: 620px;
+  margin: 30px auto 0;
+  text-align: left;
+}
+
+#contact-form label {
+  display: block;
+  margin-top: 17px;
+  color: var(--dark);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 #contact input,
@@ -197,7 +405,7 @@ button:disabled {
   display: block;
   width: 100%;
   padding: 15px;
-  margin: 12px 0;
+  margin: 8px 0;
   background: var(--cream);
   border: 1px solid var(--border);
   border-radius: 5px;
@@ -219,67 +427,148 @@ button:disabled {
 }
 
 #contact textarea {
-  min-height: 140px;
+  min-height: 145px;
   resize: vertical;
 }
 
-#status {
-  color: var(--black);
+#contact-form button {
+  width: 100%;
+  margin-top: 15px;
 }
+
+#status {
+  min-height: 25px;
+  margin-top: 15px;
+  color: var(--black);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+
+/* =====================================
+   SOCIAL SECTION
+===================================== */
+
+.social-section {
+  padding: 65px 20px;
+  margin: 65px 0 0;
+  text-align: center;
+  background: var(--beige);
+}
+
+.social-section h2 {
+  margin-bottom: 10px;
+}
+
+.social-section > p:not(.eyebrow) {
+  max-width: 550px;
+  margin: 0 auto 22px;
+}
+
+.social-section button {
+  margin-top: 5px;
+}
+
 
 /* =====================================
    SOCIALS MODAL
 ===================================== */
 
-#socials-modal {
-  background: var(--white) !important;
-  color: var(--black);
+.socials-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  padding: 20px;
+  background: rgba(25, 22, 18, 0.65);
+  align-items: center;
+  justify-content: center;
+}
+
+.socials-content {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 40px 30px;
+  background: var(--white);
   border: 1px solid var(--beige);
+  border-radius: 10px;
   box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+  text-align: center;
 }
 
-#socials-modal h3 {
+.socials-content h3 {
+  margin-bottom: 25px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 13px;
+  padding: 4px 10px;
+  background: transparent;
+  border: none;
   color: var(--black);
+  font-size: 1.8rem;
 }
 
-#socials-modal p {
-  color: var(--muted) !important;
+.modal-close:hover {
+  background: transparent;
+  color: var(--gold);
+  transform: none;
 }
 
-#socials-modal a {
-  color: var(--gold) !important;
+.social-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+  text-align: left;
 }
 
-#socials-modal button {
-  margin-top: 10px;
+.social-profile span {
+  color: var(--dark);
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 
-/* =====================================
-   POPUP
-===================================== */
-
-#popup {
-  background: var(--white) !important;
-  border: 1px solid var(--gold);
-  color: var(--black) !important;
-  box-shadow: var(--shadow);
+.social-profile a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
+
 
 /* =====================================
    FOOTER
 ===================================== */
 
-footer {
-  margin-top: 65px;
-  padding: 30px 20px;
+.site-footer {
+  padding: 40px 20px;
   background: var(--black);
   text-align: center;
+}
+
+.site-footer h3 {
+  color: var(--white);
+  margin-bottom: 5px;
+}
+
+.site-footer p {
+  color: var(--cream);
   font-size: 0.85rem;
 }
 
-footer p {
-  color: var(--cream);
+.site-footer .copyright {
+  margin-top: 18px;
+  opacity: 0.7;
 }
+
 
 /* =====================================
    GALLERY PAGES
@@ -317,6 +606,7 @@ footer p {
   color: var(--white);
   border-color: var(--black);
 }
+
 
 /* =====================================
    GALLERY GRID
@@ -358,6 +648,7 @@ footer p {
   font-size: 0.9rem;
 }
 
+
 /* =====================================
    IMAGE BUTTON
 ===================================== */
@@ -385,6 +676,7 @@ footer p {
 .img-btn:hover img {
   transform: scale(1.04);
 }
+
 
 /* =====================================
    LIGHTBOX
@@ -425,19 +717,29 @@ footer p {
   font-size: 1.8rem;
 }
 
+
+/* =====================================
+   OLD POPUP SUPPORT
+===================================== */
+
+#popup {
+  background: var(--white) !important;
+  border: 1px solid var(--gold);
+  color: var(--black) !important;
+  box-shadow: var(--shadow);
+}
+
+
 /* =====================================
    SCROLL ANIMATIONS
 ===================================== */
 
-.hidden {
-  opacity: 1;
-  transform: none;
-}
-
+.hidden,
 .show {
   opacity: 1;
   transform: none;
 }
+
 
 /* =====================================
    RESPONSIVE DESIGN
@@ -449,28 +751,119 @@ footer p {
   }
 }
 
-@media (min-width: 768px) {
-  .projects {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 @media (min-width: 1000px) {
   .nail-gallery {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (max-width: 600px) {
-  header {
-    padding: 40px 15px;
+@media (max-width: 900px) {
+  .site-header {
+    padding: 15px 4%;
   }
 
-  #about,
-  #portfolio,
-  #contact {
-    margin: 35px 15px;
+  .main-nav {
+    gap: 16px;
+  }
+
+  .hero {
+    margin: 25px 20px;
+    padding: 45px;
+    gap: 30px;
+  }
+
+  .hero-image {
+    height: 350px;
+  }
+
+  .content-section {
+    margin: 45px 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .main-nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .nav-booking {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 35px 25px;
+    gap: 30px;
+  }
+
+  .hero-content {
+    text-align: center;
+    margin: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-image {
+    height: 320px;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-section {
+    padding: 40px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-nav {
+    gap: 12px;
+  }
+
+  .main-nav a {
+    font-size: 0.8rem;
+  }
+
+  .hero {
+    margin: 15px 12px;
     padding: 30px 18px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions a {
+    width: 100%;
+  }
+
+  .hero-image {
+    height: 260px;
+  }
+
+  .content-section {
+    margin: 35px 12px;
+    padding: 35px 18px;
+  }
+
+  .service-image {
+    height: 240px;
   }
 
   .container {
@@ -479,5 +872,11 @@ footer p {
 
   .gallery-card img {
     height: 230px;
+  }
+
+  .social-profile {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
   }
 }
