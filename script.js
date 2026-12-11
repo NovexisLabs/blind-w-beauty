@@ -60,6 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // SEND EMAIL NOTIFICATION THROUGH FORMSPREE
+        formData.set("preferredDate", appointment.preferredDate);
         const emailRequest = fetch(form.action, {
           method: "POST",
           body: formData,
