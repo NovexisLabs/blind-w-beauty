@@ -1,110 +1,182 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Blind w Beauty — Nail Styles</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Fonts & icons (matches your main site) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <title>Nail Gallery | Blind w Beauty</title>
 
-  <!-- Use your existing style.css -->
-  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Explore nail designs and manicure work by Blind w Beauty.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
-  <header>
-    <img src="images/blind-with-beauty.jpeg" alt="Blind w Beauty logo" class="avatar" />
-    <h1>Blind w Beauty</h1>
-    <p>Nail Style Gallery💅</p>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <a href="index.html" class="brand">
+      <img src="images/blind-with-beauty.jpeg" alt="Blind w Beauty logo">
+      <span>Blind w Beauty</span>
+    </a>
+
+    <a href="index.html#portfolio" class="secondary-btn">
+      <i class="fas fa-arrow-left"></i>
+      Back to Services
+    </a>
+
   </header>
 
-  <main class="container">
-    <section class="gallery-intro">
-      <h2>Review Work</h2>
-      <p>Browse recent manicure styles. Tap any image for a larger view.</p>
-      <a class="back-link" href="index.html" aria-label="Back to homepage">← Back to Services</a>
+
+  <main>
+
+    <!-- GALLERY INTRO -->
+    <section class="content-section gallery-intro">
+
+      <div class="section-heading">
+        <p class="eyebrow">OUR WORK</p>
+        <h1>Nail Style Gallery</h1>
+        <p>Explore our nail designs and find inspiration for your next look.</p>
+      </div>
+
     </section>
 
-    <!-- Gallery grid -->
+
+    <!-- NAIL GALLERY -->
     <section class="nail-gallery" aria-label="Nail styles gallery">
-      
-      <!-- 1st Set -->
+
       <article class="gallery-card">
-        <button class="img-btn" onclick="openLightbox('images/siri.jpg','Hello Kitty Nails')">
-          <img src="images/siri-thumb.jpg" data-full="images/siri.jpg" alt="Classic French manicure" />
+
+        <button
+          class="img-btn"
+          data-caption="Hello Kitty Nails"
+          type="button"
+        >
+          <img
+            src="images/siri-thumb.jpg"
+            data-full="images/siri.jpg"
+            alt="Hello Kitty nail design with cheetah print and 3D flowers"
+          >
         </button>
+
         <h3>Hello Kitty Nails</h3>
-        <p>Cheetah Print w 3D Flowers</p>
-      </article>
-      
-    <!-- 2nd Set -->
-      <article class="gallery-card">
-        <button class="img-btn" onclick="openLightbox('images/zaylia.jpg','Yellow French Tip Nails')">
-          <img src="images/zaylia-thumb.jpg" data-full="images/zaylia.jpg" alt="Glitter ombre nails" />
-        </button>
-        <h3> Yellow French Tip Nails </h3></h3>
-        <p>Subtle fade into sparkle — perfect for events.</p>
-      </article>
-      
-    <!-- 3rd Set -->
-      <article class="gallery-card">
-        <button class="img-btn" onclick="openLightbox('images/bejou.jpg','Black and Pink Halloween Set')">
-          <img src="images/bejou-thumb.jpg" data-full="images/bejou.jpg" alt="Black and Pink Set" />
-        </button>
-        <h3>Halloween Nails</h3>
-        <p>Bold matte finish for an edgy, spooky vibe.</p>
+        <p>Cheetah print with 3D flowers.</p>
+
       </article>
 
-    <!-- 4th Set -->
+
       <article class="gallery-card">
-        <button class="img-btn" onclick="openLightbox('images/bejou2.jpg','Pink and Red w Cheetah Print')">
-          <img src="images/bejou-thumb2.jpg" data-full="images/bejou.jpg" alt="Black and Pink Set" />
+
+        <button
+          class="img-btn"
+          data-caption="Yellow French Tip Nails"
+          type="button"
+        >
+          <img
+            src="images/zaylia-thumb.jpg"
+            data-full="images/zaylia.jpg"
+            alt="Yellow French tip nail design"
+          >
         </button>
-      <!--  <h3>Nails Name</h3> -->
-      <!-- <p>Description</p> -->
+
+        <h3>Yellow French Tip Nails</h3>
+        <p>A fresh and elegant French tip style.</p>
+
       </article>
-      
+
+
+      <article class="gallery-card">
+
+        <button
+          class="img-btn"
+          data-caption="Black and Pink Halloween Set"
+          type="button"
+        >
+          <img
+            src="images/bejou-thumb.jpg"
+            data-full="images/bejou.jpg"
+            alt="Black and pink Halloween nail design"
+          >
+        </button>
+
+        <h3>Halloween Nails</h3>
+        <p>A bold black and pink design.</p>
+
+      </article>
+
+
+      <article class="gallery-card">
+
+        <button
+          class="img-btn"
+          data-caption="Pink and Red with Cheetah Print"
+          type="button"
+        >
+          <img
+            src="images/bejou-thumb2.jpg"
+            data-full="images/bejou2.jpg"
+            alt="Pink and red nails with cheetah print"
+          >
+        </button>
+
+        <h3>Pink and Red Cheetah Print</h3>
+        <p>A playful mix of color and pattern.</p>
+
+      </article>
+
     </section>
+
   </main>
 
-  <!-- Lightbox overlay -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
-    <button class="lb-close" onclick="closeLightbox()" aria-label="Close">✕</button>
-    <img id="lightbox-img" src="" alt="" />
+
+  <!-- LIGHTBOX -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+  >
+
+    <button type="button" class="lb-close" aria-label="Close image">
+      &times;
+    </button>
+
+    <img id="lightbox-img" src="" alt="">
+
     <p id="lightbox-caption"></p>
+
   </div>
 
-  <footer>
-    <p>©️ 2025 Blind w Beauty. All rights reserved.</p>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <h3>Blind w Beauty</h3>
+    <p>Beauty • Confidence • Style</p>
+
+    <p class="copyright">
+      &copy; <span id="current-year">2026</span> Blind w Beauty.
+      All rights reserved.
+    </p>
+
   </footer>
 
-  <!-- Minimal JS for lightbox -->
+
+  <script src="script.js"></script>
+
   <script>
-    function openLightbox(src, caption) {
-      const lb = document.getElementById('lightbox');
-      const img = document.getElementById('lightbox-img');
-      const cap = document.getElementById('lightbox-caption');
-      img.src = src;
-      img.alt = caption || '';
-      cap.textContent = caption || '';
-      lb.style.display = 'flex';
-      lb.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeLightbox() {
-      const lb = document.getElementById('lightbox');
-      const img = document.getElementById('lightbox-img');
-      lb.style.display = 'none';
-      lb.setAttribute('aria-hidden', 'true');
-      img.src = '';
-      document.body.style.overflow = '';
-    }
-    // close on ESC
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
   </script>
 
-  <!-- re-use your site script.js (dark mode, animations) -->
-  <script src="script.js"></script>
 </body>
 </html>
