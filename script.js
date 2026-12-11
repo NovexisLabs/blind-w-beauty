@@ -34,7 +34,13 @@ document.addEventListener("DOMContentLoaded", () => {
         name: formData.get("name"),
         phone: formData.get("phone"),
         service: formData.get("service"),
-        preferredDate: formData.get("preferredDate"),
+        preferredDate: new Date(
+          formData.get("preferredDate") + "T12:00:00"
+        ).toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        }),
         message: formData.get("message")
       };
 
