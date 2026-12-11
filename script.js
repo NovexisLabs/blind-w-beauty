@@ -1,64 +1,123 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  // =====================================
-  // BOOKING FORM
-  // =====================================
-
+  // APPOINTMENT FORM
   const form = document.getElementById("contact-form");
   const status = document.getElementById("status");
 
+  const GOOGLE_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbz6lqFpP7y6CjpnN1AmcP5bvOIKRflZ_m6rGXMFKaTN4qhGlD2PuVl1LnBDrCPwLWk/exec";
+
   if (form && status) {
     const button = form.querySelector("button[type='submit']");
+    const originalButtonText = button
+      ? button.textContent
+      : "Send Appointment Request";
+
+    // Prevent selecting a date in the past
+    const dateInput = document.getElementById("preferredDate");
+
+    if (dateInput) {
+      const today = new Date();
+      const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+      ).toISOString().split("T")[0];
+
+      dateInput.min = localDate;
+    }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      status.textContent = "Sending your appointment request...";
+      const formData = new FormData(form);
+
+      const appointment = {
+        name: formData.get("name"),
+        phone: formData.get("phone"),
+        service: formData.get("service"),
+        preferredDate: formData.get("preferredDate"),
+        message: formData.get("message")
+      };
+
+      status.textContent = "Submitting your appointment request...";
 
       if (button) {
         button.disabled = true;
-        button.textContent = "Booking...";
+        button.textContent = "Submitting...";
       }
 
       try {
-        const response = await fetch(form.action, {
+        // SAVE APPOINTMENT TO GOOGLE SHEETS
+        const sheetsRequest = fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
-          body: new FormData(form),
+          mode: "no-cors",
+          body: new URLSearchParams(appointment)
+        });
+
+        // SEND EMAIL NOTIFICATION THROUGH FORMSPREE
+        const emailRequest = fetch(form.action, {
+          method: "POST",
+          body: formData,
           headers: {
             Accept: "application/json"
           }
         });
 
-        if (response.ok) {
-          status.textContent = "✓ Appointment request sent successfully!";
+        const [sheetsResult, emailResult] = await Promise.allSettled([
+          sheetsRequest,
+          emailRequest
+        ]);
+
+        const sheetsSent = sheetsResult.status === "fulfilled";
+        const emailSent =
+          emailResult.status === "fulfilled" &&
+          emailResult.value.ok;
+
+        if (sheetsSent && emailSent) {
+          status.textContent =
+            "✓ Appointment request submitted successfully! We'll be in touch.";
+
           form.reset();
+
+        } else if (sheetsSent) {
+          status.textContent =
+            "Your appointment request was submitted, but the email notification may have failed.";
+
+          form.reset();
+
+        } else if (emailSent) {
+          status.textContent =
+            "Your email notification was sent, but saving to the appointment spreadsheet may have failed.";
+
         } else {
-          status.textContent = "Something went wrong. Please try again.";
+          status.textContent =
+            "Something went wrong. Please try again.";
         }
 
       } catch (error) {
-        status.textContent = "Network error. Please try again later.";
+        console.error("Appointment submission error:", error);
+
+        status.textContent =
+          "Network error. Please try again later.";
 
       } finally {
         if (button) {
           button.disabled = false;
-          button.textContent = "Book Now";
+          button.textContent = originalButtonText;
         }
       }
     });
   }
 
-  // =====================================
-  // SOCIALS MODAL
-  // =====================================
 
+  // SOCIALS MODAL
   const socialsBtn = document.getElementById("socials-btn");
   const socialsModal = document.getElementById("socials-modal");
 
   function openSocials() {
     if (!socialsModal) return;
 
-    socialsModal.style.display = "block";
+    socialsModal.style.display = "flex";
+    socialsModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   }
 
@@ -66,6 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!socialsModal) return;
 
     socialsModal.style.display = "none";
+    socialsModal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
 
@@ -73,10 +133,8 @@ document.addEventListener("DOMContentLoaded", () => {
     socialsBtn.addEventListener("click", openSocials);
   }
 
-  // =====================================
-  // GALLERY LIGHTBOX
-  // =====================================
 
+  // GALLERY LIGHTBOX
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
@@ -93,7 +151,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     lightbox.style.display = "flex";
     lightbox.setAttribute("aria-hidden", "false");
-
     document.body.style.overflow = "hidden";
   }
 
@@ -110,44 +167,24 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.style.overflow = "";
   }
 
-  // =====================================
-  // GALLERY IMAGE BUTTONS
-  // =====================================
-
   document.querySelectorAll(".img-btn").forEach((button) => {
-
     button.addEventListener("click", () => {
-
       const img = button.querySelector("img");
 
       if (!img) return;
 
       const fullImage = img.dataset.full || img.src;
-      const caption =
-        button.dataset.caption ||
-        img.alt ||
-        "";
+      const caption = button.dataset.caption || img.alt || "";
 
       openLightbox(fullImage, caption);
-
     });
-
   });
-
-  // =====================================
-  // CLOSE BUTTONS
-  // =====================================
 
   document.querySelectorAll(".lb-close").forEach((button) => {
     button.addEventListener("click", closeLightbox);
   });
 
-  // Support the existing inline closeSocials() call
   window.closeSocials = closeSocials;
-
-  // =====================================
-  // CLICK OUTSIDE TO CLOSE
-  // =====================================
 
   if (lightbox) {
     lightbox.addEventListener("click", (e) => {
@@ -165,17 +202,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // =====================================
-  // ESCAPE KEY
-  // =====================================
-
   document.addEventListener("keydown", (e) => {
-
     if (e.key === "Escape") {
       closeLightbox();
       closeSocials();
     }
-
   });
 
 });
