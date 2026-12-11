@@ -313,37 +313,58 @@ button:disabled {
 
 
 /* =====================================
-   SERVICES
+   ALTERNATING SERVICE SECTIONS
 ===================================== */
 
-.service-grid {
+.service-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px;
-  margin-top: 35px;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+  margin-top: 50px;
+  padding: 0 15px 45px;
+  border-bottom: 1px solid var(--border);
 }
 
-.service-card {
-  overflow: hidden;
-  background: var(--cream);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.service-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
-.service-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(41, 37, 31, 0.12);
+.service-row.reverse .service-photo {
+  order: 2;
 }
 
-.service-image {
+.service-row.reverse .service-description {
+  order: 1;
+}
+
+.service-photo {
   width: 100%;
-  height: 280px;
+  height: 350px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--beige);
+}
+
+.service-photo img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-.service-content {
-  padding: 25px;
+.service-description {
+  max-width: 450px;
+}
+
+.service-description h3 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.service-description > p:not(.service-label) {
+  margin-bottom: 25px;
+  line-height: 1.9;
 }
 
 .service-label {
@@ -351,16 +372,7 @@ button:disabled {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 1.5px;
-  margin-bottom: 8px;
-}
-
-.service-content h3 {
   margin-bottom: 10px;
-}
-
-.service-content > p:not(.service-label) {
-  font-size: 0.9rem;
-  margin-bottom: 20px;
 }
 
 .service-link {
@@ -375,6 +387,32 @@ button:disabled {
 
 .service-link:hover {
   color: var(--gold);
+}
+
+@media (max-width: 700px) {
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 0 0 35px;
+    margin-top: 35px;
+  }
+
+  .service-row.reverse .service-photo,
+  .service-row.reverse .service-description {
+    order: initial;
+  }
+
+  .service-photo {
+    height: 280px;
+  }
+
+  .service-description {
+    max-width: none;
+  }
+
+  .service-description h3 {
+    font-size: 1.7rem;
+  }
 }
 
 
