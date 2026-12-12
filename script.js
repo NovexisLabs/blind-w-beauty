@@ -94,31 +94,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  // SOCIALS MODAL
-  const socialsBtn = document.getElementById("socials-btn");
-  const socialsModal = document.getElementById("socials-modal");
-
-  function openSocials() {
-    if (!socialsModal) return;
-
-    socialsModal.style.display = "flex";
-    socialsModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeSocials() {
-    if (!socialsModal) return;
-
-    socialsModal.style.display = "none";
-    socialsModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  if (socialsBtn) {
-    socialsBtn.addEventListener("click", openSocials);
-  }
-
-
   // GALLERY LIGHTBOX
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
@@ -169,8 +144,6 @@ document.addEventListener("DOMContentLoaded", () => {
     button.addEventListener("click", closeLightbox);
   });
 
-  window.closeSocials = closeSocials;
-
   if (lightbox) {
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) {
@@ -179,18 +152,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (socialsModal) {
-    socialsModal.addEventListener("click", (e) => {
-      if (e.target === socialsModal) {
-        closeSocials();
-      }
-    });
-  }
-
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeLightbox();
-      closeSocials();
     }
   });
 
